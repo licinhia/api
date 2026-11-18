@@ -27,7 +27,7 @@ api.post('/show', async (req, res)=>{
     await collection.insertOne({
         nome: req.body.nome,
         cpf: req.body.cpf,
-        email: req.body.email,
+        data: req.body.data,
         telefone: req.body.telefone
     }) 
     res.redirect('/show')
@@ -38,11 +38,34 @@ api.get('/show', async(req, res)=>{
     res.render('show.ejs', {crud})
 })
 
-//editar
-
 //visualizar o editar
+api.get('/edit/:id', async (req, res) => {
+    const crud = await collection.find({_id: new ObjectId(req.params.id)}).toArray()
+    res.render('edit.ejs', {crud})
+})
+
+//editar
+api.post('/edit/:id', async(req, res) => {
+    await collection.updateOne(
+        { _id: new ObjectId(req.params.id)},
+        {
+            $set:{
+       nome: req.body.nome,
+        cpf: req.body.cpf,
+        data: req.body.data,
+        telefone: req.body.telefone
+            }
+    })
+    res.redirect('/show')
+})
+
+
 
 //delete
+api.get('/delete/:id', async(req, res) => {
+    await collection.deleteOne({_id: new ObjectId(req.params.id)})
+    res.redirect('/show')
+})
 
 //iniciar o banco de dados e o server
 async function iniciar(){

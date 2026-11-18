@@ -12,19 +12,28 @@
         <thead>
             <tr>
                 <td>Nome</td>
-                <td>Sobrenome</td>
-                <td>Ação</td>
+                <td>CPF</td>
+                <td>email</td>
+                <td>telefone</td>
+                <td>ação</td>
             </tr>
         </thead>
         <tbody>
             <% crud.forEach(function(details) { %>
                 <tr>
                     <td>
-                        <%= details.name %>
+                        <%= details.nome %>
                     </td>
                     <td>
-                        <%= details.surname %>
+                        <%= details.cpf %>
                     </td>
+                    <td>
+                        <%= details.email %>
+                    </td>
+                    <td>
+                        <%= details.telefone %>
+                    </td>
+                    
                     <td><a href="/edit/<%= details._id %>">Editar</a> - <a href="/delete/<%= details._id %>">Deletar</a>
                     </td>
                 </tr>

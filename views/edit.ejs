@@ -3,11 +3,11 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>Meu editar</title>
+        <title>Safe Woman - Editar</title>
     </head>
 
     <body>
-        <h2>Editar Registro</h2>
+        <h2>Safe Woman - Editar</h2>
         <% crud.forEach(function(details) { %>
             <form action="/edit/<%= details._id %>" method="POST">
                 <input type="text" value="<%= details.nome %>" name="nome">

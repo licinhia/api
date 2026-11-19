@@ -71,7 +71,7 @@ api.get('/delete/:id', async(req, res) => {
 async function iniciar(){
     //conectar o mongodb
     await client.connect()
-    const db = client.db('pessoa')
+    const db = client.db('SafeWoman')
     collection = db.collection('crud')
     console.log("o nosso banco de dados foi iniciado")
 
